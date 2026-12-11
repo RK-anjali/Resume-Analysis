@@ -1,6 +1,6 @@
 from pypdf import PdfReader
 import streamlit as st
-import base64
+import fitz
 
 # Page setting
 st.set_page_config(page_title="Resume Analyzer", layout="wide")
@@ -251,10 +251,7 @@ if uploaded_pdf is not None:
     with col2:
         # Display Full Uploaded Resume without scrolling
         uploaded_pdf.seek(0)
-        base64_pdf = base64.b64encode(uploaded_pdf.read()).decode("utf-8")
-        pdf_display = f"""
-            <div style="background: white; padding: 10px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-                <iframe src="data:application/pdf;base64,{base64_pdf}#view=Fit&toolbar=0&navpanes=0&scrollbar=0" width="100%" height="820px" type="application/pdf" style="border: none; border-radius: 8px;"></iframe>
-            </div>
-        """
-        st.markdown(pdf_display, unsafe_allow_html=True)
+        doc = fitz.open(stream=uploaded_pdf.read(), filetype="pdf")
+        for page in doc:
+             pix = page.get_pixmap(dpi=150)
+             st.image(pix.tobytes("png"), use_container_width=True)
