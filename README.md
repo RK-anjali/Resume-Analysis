@@ -23,13 +23,13 @@ Download diagram SVG
 # How to Run on Your Computer
 
 1. Download the project:bash
-git clone https://github.com/your-username/Resume-Analyzer.git
+https://github.com/anjalisaini7296-alt/Resume-Analysis.git
 cd Resume-Analyzer
 Use code with caution.
-2. Install required libraries:bash
+3. Install required libraries:bash
 pip install -r requirements.txt
 Use code with caution.
-3. Run the code:
+4. Run the code:
 	• To run the Python script:bash
 python resume_analyzer.py
 Use code with caution.
